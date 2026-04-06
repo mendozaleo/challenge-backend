@@ -15,12 +15,6 @@ public class CalculationController {
     }
     @PostMapping("/calculate")
     public CalculationResponse calculate(@RequestBody CalculationRequest request) {
-        Double result = service.calculate(request.getNum1(), request.getNum2());
-        return new CalculationResponse(
-                request.getNum1(),
-                request.getNum2(),
-                0.0,
-                result
-        );
+       return service.calculate(request.getNum1(), request.getNum2());
     }
 }
